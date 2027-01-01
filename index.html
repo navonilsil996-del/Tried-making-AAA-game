@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>The Final Verdict — Kolkata Noir 3D</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#080a0f" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Title / Start Overlay -->
+  <div id="title-screen" class="overlay visible">
+    <div class="title-card">
+      <div class="title-eyebrow">SEASON 3 • OPEN-WORLD NOIR • MILESTONE 1</div>
+      <h1 class="title-main">THE FINAL VERDICT</h1>
+      <div class="title-sub">KOLKATA, 11:00 PM — MONSOON BLACKOUT</div>
+      <p class="title-blurb">
+        Framed on a pre-signed warrant and locked inside Presidency Lockup Cell 4.
+        Pick the latch, recover your service Glock, take the alley bike, and uncover the syndicate before the 4:30 AM cell check.
+      </p>
+      <div class="title-actions">
+        <button id="btn-start" class="btn-primary">BEGIN ACT 1 — CELL 4</button>
+        <select id="select-quality" class="select-noir" title="Graphics Preset">
+          <option value="high" selected>Graphics: HIGH (RTX 2050/3050)</option>
+          <option value="medium">Graphics: MEDIUM</option>
+          <option value="low">Graphics: LOW (Battery)</option>
+        </select>
+      </div>
+      <div class="controls-strip">
+        <span><b>WASD</b> Move/Drive</span>
+        <span><b>MOUSE</b> Look</span>
+        <span><b>V</b> 1P / 3P</span>
+        <span><b>E</b> Interact / Bike</span>
+        <span><b>H</b> Holster</span>
+        <span><b>F</b> UV / Torch</span>
+        <span><b>ESC</b> Pause</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HUD Layer -->
+  <div id="hud" class="hidden">
+    <!-- Top Left: Clock, Location, Objective -->
+    <div class="hud-top-left">
+      <div class="hud-clock-row">
+        <span id="hud-clock" class="clock-badge">11:00 PM</span>
+        <span id="hud-district" class="district-name">PRESIDENCY LOCKUP — CELL 4</span>
+      </div>
+      <div id="hud-objective" class="objective-box">
+        <span class="obj-label">OBJECTIVE</span>
+        <span id="hud-objective-text">Inspect the pre-signed warrant on the cot [E]</span>
+      </div>
+      <div id="hud-status-pills" class="status-pills">
+        <span id="pill-cam" class="pill">CAM: 1ST PERSON</span>
+        <span id="pill-stance" class="pill">STANDING</span>
+        <span id="pill-weapon" class="pill pill-safe">HOLSTERED</span>
+        <span id="pill-uv" class="pill">LIGHT: OFF</span>
+      </div>
+    </div>
+
+    <!-- Top Right: Minimap Radar -->
+    <div class="hud-top-right">
+      <div class="minimap-frame">
+        <canvas id="minimap-canvas" width="176" height="176"></canvas>
+        <div class="minimap-label">KOLKATA SECTOR</div>
+      </div>
+      <div id="hud-fps" class="fps-counter">60 FPS</div>
+    </div>
+
+    <!-- Center Reticle & Interact Prompt -->
+    <div id="reticle" class="reticle">
+      <div class="reticle-dot"></div>
+    </div>
+    <div id="interact-prompt" class="interact-prompt hidden">
+      <span class="key-cap">E</span>
+      <span id="interact-text">Interact</span>
+    </div>
+
+    <!-- Bottom Center: Noir Subtitles / Monologue -->
+    <div id="subtitle-box" class="subtitle-box hidden"></div>
+
+    <!-- Bottom Right: Glock / Ammo Panel -->
+    <div id="weapon-hud" class="weapon-hud">
+      <div class="weapon-name">GLOCK 19 • 9MM</div>
+      <div class="ammo-row">
+        <span id="ammo-mag" class="ammo-big">0</span>
+        <span class="ammo-sep">/</span>
+        <span id="ammo-res" class="ammo-small">0</span>
+      </div>
+      <div class="code-note">DETECTIVE CODE: NO FIRE ON POLICE</div>
+    </div>
+
+    <!-- Bottom Right (Vehicle Mode): Analog/Digital Speedometer -->
+    <div id="speedo-hud" class="speedo-hud hidden">
+      <canvas id="speedo-canvas" width="170" height="110"></canvas>
+      <div class="speedo-readout">
+        <span id="speedo-kmh" class="speedo-num">0</span>
+        <span class="speedo-unit">KM/H</span>
+        <span id="speedo-gear" class="speedo-gear">N</span>
+      </div>
+      <div class="speedo-hint">[SPACE] DRIFT • [E] DISMOUNT • [V] CAM</div>
+    </div>
+  </div>
+
+  <!-- Lockpick Mini-Game Modal -->
+  <div id="lockpick-modal" class="overlay hidden">
+    <div class="minigame-card">
+      <div class="mg-header">CELL 4 IRON LATCH — LOCKPICK</div>
+      <p class="mg-desc">Rotate pick with <b>A / D</b> (or Mouse) to find the sweet spot, then hold <b>SPACE</b> to turn the cylinder.</p>
+      <canvas id="lockpick-canvas" width="320" height="220"></canvas>
+      <div class="mg-status" id="lockpick-status">Pin 1 of 3 — Listening for click...</div>
+      <button id="lockpick-cancel" class="btn-secondary">CANCEL [ESC]</button>
+    </div>
+  </div>
+
+  <!-- Hotwire / Kick-Start Bike Modal -->
+  <div id="hotwire-modal" class="overlay hidden">
+    <div class="minigame-card">
+      <div class="mg-header">NOIR MOTORCYCLE — IGNITION</div>
+      <p class="mg-desc">Connect the ignition circuit in sequence, then tap <b>SPACE</b> when the needle hits the amber zone to kick-start.</p>
+      <div class="wire-row">
+        <button id="wire-red" class="wire-btn wire-red">1. RED LEAD</button>
+        <button id="wire-amber" class="wire-btn wire-amber" disabled>2. AMBER COIL</button>
+        <button id="wire-green" class="wire-btn wire-green" disabled>3. STARTER</button>
+      </div>
+      <div class="kick-bar-wrap">
+        <div class="kick-zone"></div>
+        <div id="kick-needle" class="kick-needle"></div>
+      </div>
+      <div class="mg-status" id="hotwire-status">Click RED LEAD to bypass steering lock...</div>
+      <button id="hotwire-cancel" class="btn-secondary">CANCEL [ESC]</button>
+    </div>
+  </div>
+
+  <!-- Pause Menu -->
+  <div id="pause-menu" class="overlay hidden">
+    <div class="pause-card">
+      <h2>CASE PAUSED</h2>
+      <div class="setting-row">
+        <label for="sens-slider">Mouse Sensitivity: <span id="sens-val">1.0</span></label>
+        <input id="sens-slider" type="range" min="0.2" max="2.5" step="0.1" value="1.0" />
+      </div>
+      <div class="setting-row">
+        <label for="pause-quality">Graphics Preset</label>
+        <select id="pause-quality" class="select-noir">
+          <option value="high">HIGH (RTX Bloom + 2K Shadows)</option>
+          <option value="medium">MEDIUM (Balanced)</option>
+          <option value="low">LOW (Max FPS)</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <label><input id="voice-toggle" type="checkbox" checked /> Enable Detective Voice Lines</label>
+      </div>
+      <div class="pause-actions">
+        <button id="btn-resume" class="btn-primary">RESUME INVESTIGATION</button>
+        <button id="btn-respawn-bike" class="btn-secondary">CALL BIKE NEARBY [B]</button>
+      </div>
+      <div class="pause-controls">
+        <b>Controls:</b> WASD Move/Drive • Shift Sprint • C/Ctrl Crouch • V 1P/3P • E Interact/Bike • H Holster • F Torch/UV • LMB Shoot • R Reload
+      </div>
+    </div>
+  </div>
+
+  <!-- Document / Clue Inspection Modal -->
+  <div id="doc-modal" class="overlay hidden">
+    <div class="doc-card">
+      <div class="doc-stamp">CONFIDENTIAL • KOLKATA POLICE</div>
+      <h3 id="doc-title">PRE-SIGNED ARREST WARRANT</h3>
+      <div id="doc-body" class="doc-body"></div>
+      <button id="doc-close" class="btn-primary">CLIP TO NOTEBOOK & CLOSE [E]</button>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
