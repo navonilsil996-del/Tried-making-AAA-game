@@ -339,9 +339,7 @@ export class KolkataWorld {
       '#f2b84b', '#382e25', 'vault',
       { id: 'vault_desk', label: 'Inspect Vault Security Log (Act 2 Preview)', radius: 3.0, type: 'doc',
         docTitle: 'HERITAGE VAULT — NIGHT SHIFT LOG',
-        docBody: 'Sovereign Star Ruby vault seal broken at 10:18 PM.
-Guard Bikram Pal submitted an unsigned resignation slip 40 minutes prior.
-Residence on file: Howrah Tenement #14.' }
+        docBody: 'Sovereign Star Ruby vault seal broken at 10:18 PM.\nGuard Bikram Pal submitted an unsigned resignation slip 40 minutes prior.\nResidence on file: Howrah Tenement #14.' }
     );
   }
 
@@ -352,9 +350,7 @@ Residence on file: Howrah Tenement #14.' }
       '#68d89b', '#222a26', 'bookstall',
       { id: 'locker_7', label: 'Open Dead-Drop Locker #7', radius: 2.8, type: 'doc',
         docTitle: 'DEAD-DROP LOCKER #7 — SAFE STASH',
-        docBody: 'Abandoned railway bookstall locker.
-Status: SECURE. Spare 9mm clip (3 rounds) taped beneath shelf.
-Use this locker in Milestones 3–4 to back up evidence before Halder burns scenes overnight.' }
+        docBody: 'Abandoned railway bookstall locker.\nStatus: SECURE. Spare 9mm clip (3 rounds) taped beneath shelf.\nUse this locker in Milestones 3–4 to back up evidence before Halder burns scenes overnight.' }
     );
   }
 
@@ -365,9 +361,7 @@ Use this locker in Milestones 3–4 to back up evidence before Halder burns scen
       '#e58b52', '#352620', 'tenement',
       { id: 'tenement_clue', label: 'Check Bikram Pal Mail Slot', radius: 2.8, type: 'doc',
         docTitle: 'TORN COAT-CHECK STUB',
-        docBody: 'Found wedged inside Apartment 14B door frame.
-Stamped: KIDDERPORE DOCKYARD — SHED 9.
-Smells faintly of diesel and calcium carbide.' }
+        docBody: 'Found wedged inside Apartment 14B door frame.\nStamped: KIDDERPORE DOCKYARD — SHED 9.\nSmells faintly of diesel and calcium carbide.' }
     );
   }
 
@@ -378,8 +372,7 @@ Smells faintly of diesel and calcium carbide.' }
       '#5fb3f6', '#212932', 'shed9',
       { id: 'shed_crate', label: 'Inspect Smuggled Dock Crate', radius: 3.2, type: 'doc',
         docTitle: 'WARD C COURIER MANIFEST',
-        docBody: 'Crate #09-K stamped for Alipore Medical Archive.
-Inside: empty velvet lining matching the Heritage Vault ruby cradle.' }
+        docBody: 'Crate #09-K stamped for Alipore Medical Archive.\nInside: empty velvet lining matching the Heritage Vault ruby cradle.' }
     );
   }
 
@@ -390,8 +383,7 @@ Inside: empty velvet lining matching the Heritage Vault ruby cradle.' }
       '#f07167', '#2f2424', 'esplanade',
       { id: 'tram_board', label: 'Read Tram Route Schedule', radius: 3.0, type: 'doc',
         docTitle: 'ESPLANADE TRAMWAY DISPATCH',
-        docBody: 'Route 25 passes directly beside Calcutta High Court at 3:15 PM.
-Narrow tram lanes block police cruisers—ideal for motorcycle evasion.' }
+        docBody: 'Route 25 passes directly beside Calcutta High Court at 3:15 PM.\nNarrow tram lanes block police cruisers—ideal for motorcycle evasion.' }
     );
     // Vintage Kolkata Tram Car parked outside
     const tram = new THREE.Mesh(
@@ -411,8 +403,7 @@ Narrow tram lanes block police cruisers—ideal for motorcycle evasion.' }
       '#f5c25c', '#4a2320', 'highcourt',
       { id: 'court_steps', label: 'Inspect High Court Docket Board', radius: 3.4, type: 'doc',
         docTitle: 'HIGH COURT — SPECIAL HEARING 3:30 PM',
-        docBody: 'Case No. 409/S3: Sovereign Star Ruby Conspiracy.
-Present the real ruby and four-block syndicate indictment here in Act 10.' }
+        docBody: 'Case No. 409/S3: Sovereign Star Ruby Conspiracy.\nPresent the real ruby and four-block syndicate indictment here in Act 10.' }
     );
   }
 

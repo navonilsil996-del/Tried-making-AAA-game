@@ -243,11 +243,7 @@ function handleInteract() {
     story.readWarrant = true;
     openDoc(
       'PRE-SIGNED ARREST WARRANT — CASE #409',
-      'Signed by: Deputy Commissioner Office, 9:40 PM.
-Incident Time of Heritage Vault Heist: 10:18 PM.
-
-ANOMALY: This warrant was stamped 38 minutes BEFORE the Sovereign Star Ruby disappeared.
-Someone inside Lalbazar wanted me off the board tonight.'
+      'Signed by: Deputy Commissioner Office, 9:40 PM.\nIncident Time of Heritage Vault Heist: 10:18 PM.\n\nANOMALY: This warrant was stamped 38 minutes BEFORE the Sovereign Star Ruby disappeared.\nSomeone inside Lalbazar wanted me off the board tonight.'
     );
     hud.setObjective('Pick the Cell 4 iron latch [E] to escape during the blackout.');
   } else if (target.type === 'lockpick') {
