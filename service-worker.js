@@ -1,4 +1,4 @@
-const CACHE_NAME = 'final-verdict-3d-m1-v1';
+const CACHE_NAME = 'final-verdict-3d-m1-v2';
 const ASSETS = [
   './',
   './index.html',
